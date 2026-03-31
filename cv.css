@@ -1,0 +1,149 @@
+:root {
+  --text: #12253f;
+  --muted: #55677f;
+  --line: #d8e1ec;
+  --accent: #1b63d8;
+  --bg: #f6f9fc;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.55;
+}
+
+.cv {
+  width: min(980px, calc(100% - 2rem));
+  margin: 2rem auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 2.5rem;
+}
+
+.cv-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.6rem;
+  letter-spacing: -0.04em;
+}
+
+.headline {
+  margin-top: 0.5rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+p, li {
+  color: var(--muted);
+}
+
+.contact {
+  text-align: right;
+}
+
+.contact p {
+  margin: 0.2rem 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+ul {
+  padding-left: 1.2rem;
+}
+
+.job {
+  margin-bottom: 1.4rem;
+}
+
+.job-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.job-head p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.chips span {
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: #f1f6fd;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .cv {
+    margin: 0;
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .cv-header,
+  .job-head,
+  .two-col {
+    grid-template-columns: 1fr;
+    display: block;
+  }
+
+  .contact {
+    text-align: left;
+    margin-top: 1rem;
+  }
+}
